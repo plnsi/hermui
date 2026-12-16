@@ -1967,6 +1967,38 @@ const CSS = `/* ───── Tokens (dark, and values shared by both modes; t
   .msg-filter-option { height: var(--hui-control-size); padding-block: 0.25rem; }
   .conn-filter-area-option { min-height: var(--hui-control-size); padding-block: 0.25rem; }
   :is(.portal-tab-overflow-row, .portal-tab-overflow-close-all) { min-block-size: 1.75rem; }
+
+  /* The composer's \`/\`, \`@\` and \`:\` list: the menus' surface, rim, inset and rows. Hermes draws it as
+     a frosted glass card in the transcript's larger type, with a tiny uppercase caption over it. */
+  [data-slot='composer-completion-drawer'] {
+    padding: 4px;
+    border: 0;
+    border-radius: var(--portal-radius-card);
+    background: var(--portal-surface-floating) !important; /* the HUD window's own rule is !important */
+    box-shadow: var(--portal-shadow-floating);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    font-size: var(--hui-text);
+    > button {
+      min-height: var(--hui-control-size);
+      gap: 0.625rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--portal-radius-control);
+      &:hover, &[data-highlighted] { background: var(--portal-surface-floating-hover); }
+      > span:first-child { color: var(--hui-muted); }
+      > span.flex-1 { font-size: var(--hui-text-small); color: var(--hui-muted); }
+    }
+    /* Group labels, as in every other menu. */
+    > div.uppercase {
+      padding: 0.375rem 0.625rem 0.25rem;
+      font-size: var(--hui-text-small);
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--hui-muted);
+    }
+  }
+  &.dark [data-slot='composer-completion-drawer'] { border: 1px solid var(--portal-stroke-floating-menu); }
 }
 
 /* Every dialog: 20px padding, 16px between blocks, a 16px title, and a plain grey Cancel as tall as
