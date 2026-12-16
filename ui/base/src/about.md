@@ -1,6 +1,10 @@
 Clean, neutral [Hermes](https://hermesagent.com) theme inspired by Open WebUI: the chat layout you already
 know.
 
+| Dark | Light |
+| --- | --- |
+| ![Base in dark mode: a chat with a code block, a table, inline code and a link](../../docs/assets/base-chat-dark.webp) | ![The same chat with Base in light mode](../../docs/assets/base-chat-light.webp) |
+
 - **A plain chat app**: neutral greys, round message bubbles and composer, your system font
 - **Quiet surfaces**: flat sidebars, thin dividers, smaller rows
 - **Light and dark** palettes that follow your Appearance setting

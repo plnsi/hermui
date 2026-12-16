@@ -17,7 +17,7 @@
 ## Checked
 
 - Looks checked: <!-- e.g. Clay, Base -->
-- Hermes version: <!-- e.g. 1.0.4 -->
+- Hermes version: <!-- e.g. 1.0.5 -->
 - [ ] I edited sources (`src/`, `tools/`), not built files, and ran `bun run build`
 - [ ] `bun run check` passes (one `[data-slot]` warning per look is expected)
 - [ ] Light and dark both look right

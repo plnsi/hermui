@@ -1,5 +1,9 @@
 Dark, rounded [Hermes](https://hermesagent.com) theme inspired by Grok.
 
+| Dark | Light |
+| --- | --- |
+| ![Flint in dark mode: a chat with a code block, a table, inline code and a link](../../docs/assets/flint-chat-dark.webp) | ![The same chat with Flint in light mode](../../docs/assets/flint-chat-light.webp) |
+
 - **Round, rimmed controls**: toolbar buttons are filled circles, labelled buttons are pills, and a hairline edge outlines every card, menu and the composer
 - **Settings in grouped cards**, with faint rules between rows
 - **Replies on cards**, your messages filled with your accent color, and a pill composer

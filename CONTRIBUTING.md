@@ -70,10 +70,10 @@ You need [Hermes](https://hermesagent.com) (the desktop app), [Bun](https://bun.
    **Reload desktop plugins** from ⌘K.
 
 To look up Hermes' own class names and tokens, fetch its source for the version in `package.json`
-(`v1.0.4` here) into `vendor/`:
+(`v1.0.5` here) into `vendor/`:
 
 ```sh
-git clone --depth 1 --branch v1.0.4 --filter=blob:none --sparse \
+git clone --depth 1 --branch v1.0.5 --filter=blob:none --sparse \
   https://github.com/NousResearch/hermes-agent.git vendor/hermes-agent
 git -C vendor/hermes-agent sparse-checkout set apps/desktop
 ```

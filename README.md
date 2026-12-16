@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="#install"><img alt="Made for Hermes 1.0.4" src="https://img.shields.io/badge/Hermes-1.0.4-d97757?labelColor=252424"></a>
+  <a href="#install"><img alt="Made for Hermes 1.0.5" src="https://img.shields.io/badge/Hermes-1.0.5-d97757?labelColor=252424"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-9e9e9e?labelColor=252424"></a>
   <a href="https://plnsi.github.io/hermui/"><img alt="Website" src="https://img.shields.io/badge/website-HermUI-eeeeee?labelColor=252424"></a>
   <a href="https://ko-fi.com/plnsi"><img alt="Support on Ko-fi" src="https://img.shields.io/badge/Ko--fi-support-ff5e5b?labelColor=252424"></a>
@@ -59,7 +59,7 @@ removing it.
 
 ## Install
 
-Made for Hermes 1.0.4, and only that release: each look is checked against it, so a newer Hermes
+Made for Hermes 1.0.5, and only that release: each look is checked against it, so a newer Hermes
 switches the looks off until they are updated for it. Run `hermes plugins update` after a Hermes update.
 
 Install a look with the command from the table, for example:
@@ -83,11 +83,12 @@ the plugin off removes both.
 - No network requests
 - Reads no files or credentials, and stores nothing
 - No tools, hooks or background processes
-- Only the plugin SDK: it never reads or rewrites the app's page
+- Only the plugin SDK: it registers a theme and a stylesheet, with no DOM queries and no patched functions
 
-The stylesheet follows Hermes' own markup, so an app update can undo a detail until the look catches up. If
-something looks off, please [open an issue](https://github.com/plnsi/hermui/issues) with your Hermes version and a
-screenshot.
+The stylesheet selects Hermes' own markup hooks (`data-slot`, `data-tree-group` and similar) and masks Lucide
+icons over the built-in pixel set, so an app update can change that markup and undo a detail until the look
+catches up. If something looks off, please [open an issue](https://github.com/plnsi/hermui/issues) with your Hermes
+version and a screenshot.
 
 > HermUI is an independent project. It is not affiliated with, endorsed by or sponsored by Nous Research
 > or by the makers of the apps its looks are inspired by. Their names are trademarks of their owners.

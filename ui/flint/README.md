@@ -2,6 +2,10 @@
 
 Dark, rounded [Hermes](https://hermesagent.com) theme inspired by Grok.
 
+| Dark | Light |
+| --- | --- |
+| ![Flint in dark mode: a chat with a code block, a table, inline code and a link](../../docs/assets/flint-chat-dark.webp) | ![The same chat with Flint in light mode](../../docs/assets/flint-chat-light.webp) |
+
 - **Round, rimmed controls**: toolbar buttons are filled circles, labelled buttons are pills, and a hairline edge outlines every card, menu and the composer
 - **Settings in grouped cards**, with faint rules between rows
 - **Replies on cards**, your messages filled with your accent color, and a pill composer
@@ -17,7 +21,7 @@ Part of [HermUI](../../README.md): Hermes desktop app skins, inspired by the cha
 
 ## Install
 
-Made for Hermes 1.0.4, and only that release: it is checked against it, so a newer Hermes switches
+Made for Hermes 1.0.5, and only that release: it is checked against it, so a newer Hermes switches
 it off until it is updated for that release. Run `hermes plugins update` after a Hermes update.
 
 ```sh
@@ -69,13 +73,16 @@ rm ~/.hermes/skins/hermui-flint.yaml
 
 HermUI Flint registers one theme and adds one stylesheet, which only applies while HermUI Flint is the active theme.
 Turning the plugin off removes both. It makes no network requests, reads no files or credentials, stores
-nothing, and adds no tools, hooks or background processes.
+nothing, and adds no tools, hooks or background processes. The script uses only the plugin SDK and standard
+browser APIs to register the theme, attach the stylesheet, and follow the CLI skin through the root
+`data-hermes-theme` attribute; it never queries the app's elements or patches its code.
 
 Hermes doesn't load plugins in its Quick Entry window, so that one keeps the default look.
 
-The stylesheet targets Hermes' own markup, so a Hermes update can undo a detail until HermUI Flint catches up. If
-something looks off, please [open an issue](https://github.com/plnsi/hermui/issues) with your Hermes version and a
-screenshot.
+The stylesheet selects Hermes' own markup hooks (`data-slot`, `data-tree-group` and similar) and masks Lucide
+icons over the built-in pixel set with CSS, so a Hermes update can change that markup and undo a detail until
+HermUI Flint catches up. If something looks off, please
+[open an issue](https://github.com/plnsi/hermui/issues) with your Hermes version and a screenshot.
 
 ## What's in this folder
 

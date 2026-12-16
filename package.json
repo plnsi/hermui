@@ -1,7 +1,7 @@
 {
   "name": "hermui",
   "private": true,
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "HermUI: Hermes desktop app skins, inspired by the chat apps you use every day.",
   "license": "MIT",
   "repository": "github:plnsi/hermui",

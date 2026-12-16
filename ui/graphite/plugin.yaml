@@ -8,4 +8,4 @@ author: plnsi
 license: MIT
 homepage: https://github.com/plnsi/hermui/tree/main/ui/graphite
 tags: [desktop, theme, appearance]
-requires_hermes: "==1.0.4"
+requires_hermes: "==1.0.5"

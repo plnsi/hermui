@@ -78,11 +78,12 @@ the plugin off removes both.
 - No network requests
 - Reads no files or credentials, and stores nothing
 - No tools, hooks or background processes
-- Only the plugin SDK: it never reads or rewrites the app's page
+- Only the plugin SDK: it registers a theme and a stylesheet, with no DOM queries and no patched functions
 
-The stylesheet follows Hermes' own markup, so an app update can undo a detail until the look catches up. If
-something looks off, please [open an issue](https://github.com/{{repo}}/issues) with your Hermes version and a
-screenshot.
+The stylesheet selects Hermes' own markup hooks (`data-slot`, `data-tree-group` and similar) and masks Lucide
+icons over the built-in pixel set, so an app update can change that markup and undo a detail until the look
+catches up. If something looks off, please [open an issue](https://github.com/{{repo}}/issues) with your Hermes
+version and a screenshot.
 
 > {{project}} is an independent project. It is not affiliated with, endorsed by or sponsored by Nous Research
 > or by the makers of the apps its looks are inspired by. Their names are trademarks of their owners.
