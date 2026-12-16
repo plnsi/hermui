@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#131313">
   <meta property="og:title" content="HermUI">
   <meta property="og:description" content="Hermes desktop app skins, inspired by the chat apps you use every day.">
-  <meta property="og:image" content="https://plnsi.github.io/hermui/assets/clay-chat-dark.webp">
+  <meta property="og:image" content="https://plnsi.github.io/hermui/assets/base-chat-dark.webp">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
   <link rel="icon" href="assets/logo-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
@@ -161,8 +161,8 @@
         <div class="mt-9 flex max-w-xl flex-col gap-3">
           <div class="cmd">
             <span class="select-none text-muted" aria-hidden="true">$</span>
-            <code data-look-cmd>hermes plugins install plnsi/hermui/ui/clay --enable</code>
-            <button class="copy" type="button" data-copy="hermes plugins install plnsi/hermui/ui/clay --enable">Copy</button>
+            <code data-look-cmd>hermes plugins install plnsi/hermui/ui/base --enable</code>
+            <button class="copy" type="button" data-copy="hermes plugins install plnsi/hermui/ui/base --enable">Copy</button>
           </div>
           <p class="text-sm text-muted">A free plugin for Hermes <span data-hermes-version>1.0.4</span>.</p>
         </div>
@@ -181,7 +181,7 @@
       <div class="p-3 sm:p-8">
         <div class="compare shot overflow-hidden" id="compare-stage">
           <img src="assets/hermes-chat-dark.webp" width="2400" height="1493" alt="The same chat in Hermes as it ships: pixel-font titles, glowing agent cards in deep blue and pixel icons in the left nav.">
-          <img class="after" id="compare-after" src="assets/clay-chat-dark.webp" width="2400" height="1493" alt="">
+          <img class="after" id="compare-after" src="assets/base-chat-dark.webp" width="2400" height="1493" alt="">
           <span class="bar" aria-hidden="true"></span>
           <span class="knob" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg>
@@ -223,8 +223,8 @@
             <div>
               <h3 class="text-[17px] font-medium leading-7">In a terminal</h3>
               <div class="cmd mt-3">
-                <code data-look-cmd>hermes plugins install plnsi/hermui/ui/clay --enable</code>
-                <button class="copy" type="button" data-copy="hermes plugins install plnsi/hermui/ui/clay --enable">Copy</button>
+                <code data-look-cmd>hermes plugins install plnsi/hermui/ui/base --enable</code>
+                <button class="copy" type="button" data-copy="hermes plugins install plnsi/hermui/ui/base --enable">Copy</button>
               </div>
             </div>
           </li>
@@ -232,7 +232,7 @@
             <span class="font-mono text-sm leading-7 text-muted">02</span>
             <div>
               <h3 class="text-[17px] font-medium leading-7">Turn it on</h3>
-              <p class="mt-1.5 leading-relaxed text-ink-soft">In <b class="font-medium text-ink">Hermes Market › Plugins</b>, switch on <b class="inline-flex items-baseline gap-1.5 font-medium text-ink"><img class="badge translate-y-[0.12em]" data-look-badge src="assets/looks/clay.svg" alt=""><span data-look-label>HermUI Clay</span></b>.</p>
+              <p class="mt-1.5 leading-relaxed text-ink-soft">In <b class="font-medium text-ink">Hermes Market › Plugins</b>, switch on <b class="inline-flex items-baseline gap-1.5 font-medium text-ink"><img class="badge translate-y-[0.12em]" data-look-badge src="assets/looks/base.svg" alt=""><span data-look-label>HermUI Base</span></b>.</p>
             </div>
           </li>
           <li class="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 px-6 py-8">
@@ -250,14 +250,14 @@
                 <svg class="h-4 w-4 text-muted transition-transform duration-200 group-open:rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
               </summary>
               <pre class="mt-3 overflow-x-auto border border-line bg-raised px-4 py-3.5 font-mono text-[0.8rem] leading-6 text-ink-soft" data-look-skin>mkdir -p ~/.hermes/skins
-cp ~/.hermes/plugins/hermui-clay/skins/hermui-clay.yaml ~/.hermes/skins/
-hermes skin use hermui-clay</pre>
+cp ~/.hermes/plugins/hermui-base/skins/hermui-base.yaml ~/.hermes/skins/
+hermes skin use hermui-base</pre>
             </details>
           </li>
         </ol>
         <div class="flex flex-col justify-center p-3 sm:p-8">
           <img class="shot" src="assets/clay-picker-light.webp" width="2400" height="1506" loading="lazy" alt="The Theme picker in Settings › Appearance › Advanced, with HermUI Clay selected, in light mode.">
-          <p class="mt-4 text-sm text-muted">To remove it, pick another theme, then <code class="font-mono text-[0.8rem] text-ink-soft" data-look-remove>hermes plugins remove hermui-clay</code>.</p>
+          <p class="mt-4 text-sm text-muted">To remove it, pick another theme, then <code class="font-mono text-[0.8rem] text-ink-soft" data-look-remove>hermes plugins remove hermui-base</code>.</p>
         </div>
       </div>
       <div class="rule"></div>
@@ -317,19 +317,19 @@ hermes skin use hermui-clay</pre>
   <script>
     // Every look, in the order shown. shots[0] is the card's image and the slider's right half.
     const LOOKS = {
+      base: {
+        name: 'Base', inspired: 'Open WebUI',
+        shots: [
+          ['base-chat-dark', 'A chat with Base in dark mode: a code block, a table, inline code, a link and an expanded thinking block.'],
+          ['base-chat-light', 'The same chat with Base in light mode.'],
+        ],
+      },
       clay: {
         name: 'Clay', inspired: 'Claude',
         shots: [
           ['clay-chat-dark', 'A chat with Clay in dark mode: a code block, a table, inline code, a link and an expanded thinking block.'],
           ['clay-chat-light', 'The same chat with Clay in light mode.'],
           ['clay-settings-dark', 'Settings with Clay in dark mode.'],
-        ],
-      },
-      graphite: {
-        name: 'Graphite', inspired: 'ChatGPT',
-        shots: [
-          ['graphite-chat-dark', 'A chat with Graphite in dark mode: a code block, a table, inline code, a link and an expanded thinking block.'],
-          ['graphite-chat-light', 'The same chat with Graphite in light mode.'],
         ],
       },
       flint: {
@@ -339,11 +339,11 @@ hermes skin use hermui-clay</pre>
           ['flint-chat-light', 'The same chat with Flint in light mode.'],
         ],
       },
-      base: {
-        name: 'Base', inspired: 'Open WebUI',
+      graphite: {
+        name: 'Graphite', inspired: 'ChatGPT',
         shots: [
-          ['base-chat-dark', 'A chat with Base in dark mode: a code block, a table, inline code, a link and an expanded thinking block.'],
-          ['base-chat-light', 'The same chat with Base in light mode.'],
+          ['graphite-chat-dark', 'A chat with Graphite in dark mode: a code block, a table, inline code, a link and an expanded thinking block.'],
+          ['graphite-chat-light', 'The same chat with Graphite in light mode.'],
         ],
       },
     }
@@ -376,7 +376,7 @@ hermes skin use hermui-clay</pre>
 
     // The chosen look: the slider's right half, the install commands and names, and the lightbox.
     const after = document.getElementById('compare-after')
-    let current = 'clay'
+    let current = 'base'
     function choose(id) {
       const look = LOOKS[id]
       current = id

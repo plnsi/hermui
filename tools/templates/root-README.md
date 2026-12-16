@@ -1,4 +1,4 @@
-{{# The repository's README. {{rows}} is one table row per published UI, from its src/theme.yaml. Images live in docs/assets/, which the website (docs/index.html) shares. }}
+{{# The repository's README. {{rows}} is one table row per published UI, from its src/theme.yaml; {{gallery}} one row of light and dark screenshots per UI that has them. Images live in docs/assets/, which the website (docs/index.html) shares. }}
 <p align="center">
   <a href="{{site}}">
     <picture>
@@ -30,9 +30,9 @@
   <a href="{{site}}"><b>Website</b></a>
 </p>
 
-| Hermes, as it ships | With HermUI Clay |
+| Hermes, as it ships | With HermUI Base |
 | --- | --- |
-| ![Hermes as it ships](docs/assets/hermes-chat-dark.webp) | ![The same chat with HermUI Clay](docs/assets/clay-chat-dark.webp) |
+| ![Hermes as it ships](docs/assets/hermes-chat-dark.webp) | ![The same chat with HermUI Base](docs/assets/base-chat-dark.webp) |
 
 [Drag to compare on the website.]({{site}}#compare)
 
@@ -45,6 +45,10 @@ them off whenever you like. Hermes itself is never modified.
 | --- | --- | --- |
 {{rows}}
 
+| Look | Light | Dark |
+| --- | --- | --- |
+{{gallery}}
+
 More are on the way, all built on the same base. Each look's README covers the terminal skin, updating and
 removing it.
 
@@ -56,7 +60,7 @@ switches the looks off until they are updated for it. Run `hermes plugins update
 Install a look with the command from the table, for example:
 
 ```sh
-hermes plugins install {{repo}}/ui/clay --enable
+hermes plugins install {{repo}}/ui/base --enable
 ```
 
 Then, in the desktop app:

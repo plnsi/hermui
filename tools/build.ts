@@ -7,7 +7,7 @@
 //   about.md     the top of its README (optional; the description otherwise)
 //
 // From those and tools/templates/ it writes, in ui/<ui>/: desktop/plugin.js, skins/hermui-<ui>.yaml,
-// plugin.yaml, __init__.py, README.md, LICENSE and LICENSES/. Then the root README's table of UIs.
+// plugin.yaml, __init__.py, README.md, LICENSE and LICENSES/. Then the root README's table and screenshots of UIs.
 // Each UI's icon goes to docs/assets/looks/<ui>.svg (and its catalog banner to <ui>-banner.png), and the Hermes version into the website's
 // <span data-hermes-version> marks; the rest of docs/ is hand-written.
 // The base is a UI too: everything it builds is published, like any other UI's.
@@ -75,16 +75,24 @@ async function build(ui: string): Promise<void> {
 }
 
 function rootReadme(): void {
-  const rows = uis()
-    .map((ui) => {
-      const info = theme.pluginInfo(theme.load(ui), ui)
-      const label = info.label.startsWith(`${NAME} `) ? info.label.slice(NAME.length + 1) : info.label
-      const icon = `<img src="docs/assets/looks/${basename(ui)}.svg" width="16" height="16" alt="">`
-      return `| ${icon} [${label}](ui/${basename(ui)}/) | ${info.description} ` +
-        `| \`hermes plugins install ${REPO}/ui/${basename(ui)} --enable\` |`
-    })
+  const looks = uis().map((ui) => {
+    const info = theme.pluginInfo(theme.load(ui), ui)
+    const folder = basename(ui)
+    const label = info.label.startsWith(`${NAME} `) ? info.label.slice(NAME.length + 1) : info.label
+    const icon = `<img src="docs/assets/looks/${folder}.svg" width="16" height="16" alt="">`
+    return { folder, label, icon, description: info.description }
+  })
+  const rows = looks.map(({ folder, label, icon, description }) =>
+    `| ${icon} [${label}](ui/${folder}/) | ${description} | \`hermes plugins install ${REPO}/ui/${folder} --enable\` |`)
+  // A light and a dark chat for each look that has both screenshots in docs/assets/.
+  const shot = (folder: string, mode: string) => `docs/assets/${folder}-chat-${mode}.webp`
+  const gallery = looks
+    .filter(({ folder }) => ['light', 'dark'].every((mode) => existsSync(join(ROOT, shot(folder, mode)))))
+    .map(({ folder, label, icon }) =>
+      `| ${icon} **${label}** | ![${label} in light mode](${shot(folder, 'light')}) | ![${label} in dark mode](${shot(folder, 'dark')}) |`)
   writeFileSync(join(ROOT, 'README.md'), fill('root-README.md', {
-    project: NAME, slogan: SLOGAN, repo: REPO, site: SITE, donate: DONATE, requires_hermes: REQUIRES_HERMES, rows: rows.join('\n'),
+    project: NAME, slogan: SLOGAN, repo: REPO, site: SITE, donate: DONATE, requires_hermes: REQUIRES_HERMES,
+    rows: rows.join('\n'), gallery: gallery.join('\n'),
   }))
 }
 

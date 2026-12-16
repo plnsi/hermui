@@ -47,8 +47,9 @@ export function uis(names: string[] = []): string[] {
     }
     return found
   }
+  // The base first, then the rest by name: the order of the README and the build.
   return readdirSync(UI_DIR)
-    .sort()
+    .sort((a, b) => Number(b === 'base') - Number(a === 'base') || a.localeCompare(b))
     .map((name) => join(UI_DIR, name))
     .filter((ui) => existsSync(join(ui, 'src/theme.yaml')))
 }

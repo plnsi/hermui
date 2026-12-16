@@ -29,9 +29,9 @@
   <a href="https://plnsi.github.io/hermui/"><b>Website</b></a>
 </p>
 
-| Hermes, as it ships | With HermUI Clay |
+| Hermes, as it ships | With HermUI Base |
 | --- | --- |
-| ![Hermes as it ships](docs/assets/hermes-chat-dark.webp) | ![The same chat with HermUI Clay](docs/assets/clay-chat-dark.webp) |
+| ![Hermes as it ships](docs/assets/hermes-chat-dark.webp) | ![The same chat with HermUI Base](docs/assets/base-chat-dark.webp) |
 
 [Drag to compare on the website.](https://plnsi.github.io/hermui/#compare)
 
@@ -47,6 +47,13 @@ them off whenever you like. Hermes itself is never modified.
 | <img src="docs/assets/looks/flint.svg" width="16" height="16" alt=""> [Flint](ui/flint/) | Dark, rounded Hermes theme inspired by Grok. | `hermes plugins install plnsi/hermui/ui/flint --enable` |
 | <img src="docs/assets/looks/graphite.svg" width="16" height="16" alt=""> [Graphite](ui/graphite/) | Minimal Hermes theme inspired by ChatGPT. | `hermes plugins install plnsi/hermui/ui/graphite --enable` |
 
+| Look | Light | Dark |
+| --- | --- | --- |
+| <img src="docs/assets/looks/base.svg" width="16" height="16" alt=""> **Base** | ![Base in light mode](docs/assets/base-chat-light.webp) | ![Base in dark mode](docs/assets/base-chat-dark.webp) |
+| <img src="docs/assets/looks/clay.svg" width="16" height="16" alt=""> **Clay** | ![Clay in light mode](docs/assets/clay-chat-light.webp) | ![Clay in dark mode](docs/assets/clay-chat-dark.webp) |
+| <img src="docs/assets/looks/flint.svg" width="16" height="16" alt=""> **Flint** | ![Flint in light mode](docs/assets/flint-chat-light.webp) | ![Flint in dark mode](docs/assets/flint-chat-dark.webp) |
+| <img src="docs/assets/looks/graphite.svg" width="16" height="16" alt=""> **Graphite** | ![Graphite in light mode](docs/assets/graphite-chat-light.webp) | ![Graphite in dark mode](docs/assets/graphite-chat-dark.webp) |
+
 More are on the way, all built on the same base. Each look's README covers the terminal skin, updating and
 removing it.
 
@@ -58,7 +65,7 @@ switches the looks off until they are updated for it. Run `hermes plugins update
 Install a look with the command from the table, for example:
 
 ```sh
-hermes plugins install plnsi/hermui/ui/clay --enable
+hermes plugins install plnsi/hermui/ui/base --enable
 ```
 
 Then, in the desktop app:
