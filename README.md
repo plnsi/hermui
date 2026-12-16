@@ -70,7 +70,7 @@ hermes plugins install plnsi/hermui/ui/base --enable
 
 Then, in the desktop app:
 
-1. Open **Hermes Market › Plugins** and turn the look on. Desktop plugins start switched off.
+1. Open **Hermes Market › Plugins** and check that the look is on. `--enable` switches it on; without it, turn it on here.
 2. Open **Settings › Appearance**, expand **Advanced**, and pick it under **Theme**.
 
 To go back, pick another theme, then `hermes plugins remove hermui-<look>`.

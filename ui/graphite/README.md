@@ -24,7 +24,7 @@ hermes plugins install plnsi/hermui/ui/graphite --enable
 
 Then, in the desktop app:
 
-1. Open **Hermes Market › Plugins** and turn on **HermUI Graphite**. Desktop plugins start switched off.
+1. Open **Hermes Market › Plugins** and check that **HermUI Graphite** is on. `--enable` switches it on; without it, turn it on here.
 2. Open **Settings › Appearance**, find **Theme** under **Advanced**, and pick **HermUI Graphite**.
 
 ### CLI and TUI

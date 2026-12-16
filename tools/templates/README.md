@@ -16,7 +16,7 @@ hermes plugins install {{repo}}/ui/{{folder}} --enable
 
 Then, in the desktop app:
 
-1. Open **Hermes Market › Plugins** and turn on **{{label}}**. Desktop plugins start switched off.
+1. Open **Hermes Market › Plugins** and check that **{{label}}** is on. `--enable` switches it on; without it, turn it on here.
 2. Open **Settings › Appearance**, find **Theme** under **Advanced**, and pick **{{label}}**.
 
 ### CLI and TUI
