@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Hermes itself
+    url: https://github.com/NousResearch/hermes-agent/issues
+    about: Problems that also happen with Hermes' own themes belong to Hermes, not HermUI.

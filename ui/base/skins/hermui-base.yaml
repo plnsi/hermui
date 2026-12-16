@@ -1,0 +1,90 @@
+# HermUI Base for the Hermes CLI and TUI.
+#
+# `colors` is the dark palette; the TUI uses `light_colors` on a light terminal.
+#
+# Install:  cp skins/hermui-base.yaml ~/.hermes/skins/ && hermes skin use hermui-base
+# Revert:   hermes skin use default
+
+name: hermui-base
+description: Clean, neutral Hermes theme inspired by Open WebUI
+
+colors:
+  background: "#121212"
+  ui_text: "#ebebeb"
+  banner_text: "#ebebeb"
+  banner_title: "#ebebeb"
+  banner_dim: "#9b9b9b"
+  ui_label: "#9b9b9b"
+
+  ui_border: "#262626"
+  banner_border: "#262626"
+  session_border: "#262626"
+
+  ui_accent: "#60a5fa"
+  banner_accent: "#60a5fa"
+  banner_title_accent: "#60a5fa"
+
+  ui_ok: "#22c55e"
+  ui_warn: "#eab308"
+  ui_error: "#ef4444"
+
+  prompt: "#ebebeb"
+  input_rule: "#60a5fa"
+  response_border: "#60a5fa"
+  status_bar_bg: "#090909"
+  status_bar_text: "#ebebeb"
+  status_bar_strong: "#ebebeb"
+  status_bar_dim: "#9b9b9b"
+  status_bar_good: "#22c55e"
+  status_bar_warn: "#eab308"
+  status_bar_bad: "#ef4444"
+  status_bar_critical: "#dc2626"
+  session_label: "#60a5fa"
+  completion_menu_bg: "#262626"
+  completion_menu_current_bg: "#333333"
+  selection_bg: "#333333"
+  shell_dollar: "#22c55e"
+  voice_status_bg: "#262626"
+
+light_colors:
+  background: "#ffffff"
+  ui_text: "#121212"
+  banner_text: "#121212"
+  banner_title: "#121212"
+  banner_dim: "#666666"
+  ui_label: "#666666"
+
+  ui_border: "#ebebeb"
+  banner_border: "#ebebeb"
+  session_border: "#ebebeb"
+
+  ui_accent: "#2563eb"
+  banner_accent: "#2563eb"
+  banner_title_accent: "#2563eb"
+
+  ui_ok: "#15803d"
+  ui_warn: "#a16207"
+  ui_error: "#b91c1c"
+
+  prompt: "#121212"
+  input_rule: "#2563eb"
+  response_border: "#2563eb"
+  status_bar_bg: "#f8f8f8"
+  status_bar_text: "#121212"
+  status_bar_strong: "#121212"
+  status_bar_dim: "#666666"
+  status_bar_good: "#15803d"
+  status_bar_warn: "#a16207"
+  status_bar_bad: "#b91c1c"
+  status_bar_critical: "#b91c1c"
+  session_label: "#2563eb"
+  completion_menu_bg: "#f8f8f8"
+  completion_menu_current_bg: "#ebebeb"
+  selection_bg: "#e4e4e4"
+  shell_dollar: "#15803d"
+  voice_status_bg: "#f8f8f8"
+
+branding:
+  prompt_symbol: "❯"
+
+tool_prefix: "┊"

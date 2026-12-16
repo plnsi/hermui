@@ -1,0 +1,9 @@
+/* HermUI Graphite's own rules, after ui/base/src/styles.css. Add one only when a token in theme.yaml can't
+   express the change. Scope it to [data-hermes-theme^='hermui'] like the base; the build rewrites that to
+   hermui-graphite. */
+
+/* One solid colour from nav to chat: Window Glass (on by default on macOS) leaves the left nav
+   see-through, which the system tints grey. Paint <body>, its only painter under glass, with the rail. */
+:root:root[data-shell='portal'][data-hermes-theme^='hermui'][data-hermes-glass] body {
+  background: var(--hui-rail);
+}

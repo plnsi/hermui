@@ -1,0 +1,20 @@
+{
+  "name": "hermui",
+  "private": true,
+  "version": "1.0.4",
+  "description": "HermUI: Hermes desktop app skins, inspired by the chat apps you use every day.",
+  "license": "MIT",
+  "repository": "github:plnsi/hermui",
+  "scripts": {
+    "dev": "bun tools/watch.ts",
+    "build": "bun tools/build.ts",
+    "new": "bun tools/new-ui.ts",
+    "skin": "for f in ui/*/skins/*.yaml; do cp -f \"$f\" \"${HERMES_HOME:-$HOME/.hermes}/skins/\"; done",
+    "check": "sh tools/check.sh"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "lucide-static": "1.91.0",
+    "typescript": "^7.0.2"
+  }
+}

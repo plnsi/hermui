@@ -1,0 +1,11 @@
+name: {{name}}
+label: {{label}}
+version: "{{version}}"
+manifest_version: 2
+api_version: 1
+description: {{description}}
+author: {{author}}
+license: MIT
+homepage: https://github.com/{{repo}}/tree/main/ui/{{folder}}
+tags: [desktop, theme, appearance]
+requires_hermes: "=={{requires_hermes}}"

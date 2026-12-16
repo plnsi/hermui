@@ -1,0 +1,17 @@
+name: Idea for a look or a feature
+description: Propose a new look, or a change to how the looks work.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: For a new look, what it's inspired by and a style name for it (not a brand name).
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I'd like to build this myself (see CONTRIBUTING.md and MAKING-A-UI.md)

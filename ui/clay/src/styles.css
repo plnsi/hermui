@@ -1,0 +1,3 @@
+/* Clay's own rules, after base/src/styles.css. Everything Clay changes so far is a token value in
+   theme.yaml, so this is empty. Add a rule here only when a token can't express the change: scope it
+   to [data-hermes-theme^='hermui'] like the base, which the build rewrites to hermui-clay. */

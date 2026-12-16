@@ -1,0 +1,136 @@
+# Flint: HermUI's look based on Grok's bot app, where the dark values were measured (December 2026): a
+# near-black window in two steps (#0e0e0e nav, #121212 chat), one grey (#1f1f1f) for every card, menu and
+# field, replies on cards, round pills for the composer and buttons, a half-pixel rim round every surface, and your message, Send and switches
+# filled with the accent. Light mode is the same structure in reverse; it wasn't measured. Each token
+# overrides ui/base/src/theme.yaml, where every one is described; a token left out keeps the base value.
+# Quote anything starting with #.
+
+plugin:
+  label: HermUI Flint
+  version: "1.0.0"                # bump for each release
+  description: Dark, rounded Hermes theme inspired by Grok.
+  badge: ["#ffffff", "#0e0e0e"]  # the look's icon: white and black, split along Grok's slash
+  badge-angle: -50
+
+type:
+  chat-text: 0.9375rem            # 15/22
+  chat-line: 1.375rem
+  paragraph-gap: 0.75rem
+
+layout:
+  rail: ["#f6f6f6", "#0e0e0e"]
+  sidebar: var(--hui-rail)        # nav and chats share the darker step
+  canvas: ["#ffffff", "#121212"]
+  column: 48rem                   # 768px from the reply's left edge to your bubble's right
+  prose: 100%                     # the reply card sets the measure
+  bar-height: 3.5rem              # room for the 36px round buttons, 12px clear above and below
+
+ink:
+  ink: ["#141414", "#ededed"]
+  ink-strong: ["#000000", "#ffffff"]
+  ink-soft: ["#2e2e2e", "#d6d6d6"]
+  on-ink: ["#ffffff", "#121212"]
+  muted: ["#6b6b6b", "#9a9a9a"]
+  pill-ink: ["#6b6b6b", "#9a9a9a"]
+  ink-faint: ["#a8a8a8", "#5c5c5c"]
+  link: ["#1d64c9", "#6aa7f5"]
+  online: ["#16a34a", "#2fbf6b"]
+  online-ink: ["#15803d", "#4ade80"]
+  sidebar-ink: ["#141414", "#ededed"]       # chat titles are full ink, previews muted
+  nav-count: ["#9a9a9a", "#5c5c5c"]
+  meta-active: ["#2e2e2e", "#c4c4c4"]
+  welcome-ink: ["#2e2e2e", "#d6d6d6"]
+
+surfaces:
+  raised: ["#f2f2f2", "#1f1f1f"]            # the one grey: cards, menus, fields, the selected row
+  field: ["#f2f2f2", "#1f1f1f"]
+  hairline: ["#ececec", "#1a1a1a"]          # seams between panels: barely there
+  divider: ["#f0f0f0", "#1a1a1a"]
+  row-selected: ["#ececec", "#202020"]
+  drawer-card: ["#f2f2f2", "#1f1f1f"]
+  elevated: ["#ffffff", "#121212"]          # dialogs are the chat's colour, with grey cards on them
+  elevated-card: ["#f4f4f4", "#1f1f1f"]
+  elevated-field: ["#ebebeb", "#2a2a2a"]
+  tile-hover: ["#f2f2f2", "#1f1f1f"]
+  rim: ["#e2e2e2", "#323232"]               # the hairline round every card, button, menu and the composer (#2c2c2c-#353535 measured)
+  rim-width: 0.5px                          # one device pixel, as measured
+
+shape:
+  radius-control: 8px
+  radius-row: 8px
+  radius-card: 16px               # reply cards, code, Settings groups
+  control-size: 2rem
+  icon-size: 1.0625rem
+  icon-size-small: 0.875rem
+
+states:
+  veil: ["0 0 0", "255 255 255"]
+  hover: [rgb(var(--hui-veil) / 0.05), rgb(var(--hui-veil) / 0.06)]
+  hover-soft: [rgb(var(--hui-veil) / 0.035), rgb(var(--hui-veil) / 0.04)]
+  pressed: [rgb(var(--hui-veil) / 0.08), rgb(var(--hui-veil) / 0.1)]
+
+controls:
+  control: ["#ececec", "#1f1f1f"]           # Share, Next and the round icon buttons
+  control-hover: ["#e2e2e2", "#2a2a2a"]
+  control-pressed: ["#d6d6d6", "#343434"]
+  picked: ["#ffffff", "#2e2e2e"]
+  track: ["#ececec", "#1f1f1f"]
+  track-picked: ["#ffffff", "#2e2e2e"]
+  segment-picked: ["#ffffff", "#2c2c2c"]
+  chip-hover: ["#e2e2e2", "#2e2e2e"]
+  tab: ["#ececec", "#1f1f1f"]
+  switch-on: var(--portal-raw-accent)       # switches take the accent, like the bot's colour
+  switch-off: ["#d6d6d6", "#3a3a3a"]
+  switch-knob: "#ffffff"
+  switch-knob-on: "#ffffff"
+  float: ["#ffffff", "#1f1f1f"]
+  float-rim: var(--hui-rim)
+  float-hover: ["#f2f2f2", "#2a2a2a"]
+
+message:
+  bubble: var(--portal-raw-accent)          # your message is filled with the accent
+  bubble-ink: var(--portal-raw-accent-on)
+  radius-bubble: 18px             # a pill at one line
+  bubble-pad-x: 0.875rem
+  bubble-pad-y: 0.4375rem         # 36px for one line
+
+composer:
+  composer: ["#f2f2f2", "#1f1f1f"]
+  composer-rim: var(--hui-rim)
+  composer-pad: 6px
+  composer-shadow: none
+  radius-composer: 22px           # a pill at one line
+  tray-rim: var(--hui-rim)
+  send: var(--portal-raw-accent)
+  send-ink: var(--portal-raw-accent-on)
+  radius-send: 999px
+
+menus:
+  floating: ["#ffffff", "#1f1f1f"]
+  floating-hover: ["#f0f0f0", "#2b2b2b"]
+  menu-rim: var(--hui-rim)
+  radius-menu: 12px
+  shadow-menu: 0 12px 32px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.6))
+  tooltip: "#1f1f1f"
+  tooltip-rim: "#2c2c2c"
+  tooltip-ink: "#ededed"
+
+terminal:
+  accent: ["#b8460f", "#e0601f"]  # the bot orange, mostly seen here
+  ok: ["#15803d", "#2fbf6b"]
+  warn: ["#a16207", "#eab308"]
+  error: ["#c42b1c", "#ff5a4e"]
+  critical: ["#a61b12", "#f03a2e"]
+  menu: ["#f2f2f2", "#1f1f1f"]
+  menu-current: ["#e6e6e6", "#2a2a2a"]
+  selection: ["#e2e2e2", "#2e2e2e"]
+
+swatches:                                   # Grok's accent swatches, measured (the eight of its twelve Hermes has)
+  swatch-blue: "#1784fc"
+  swatch-violet: "#905afb"
+  swatch-pink: "#fb3598"
+  swatch-red: "#fb2c3f"
+  swatch-orange: "#fa670f"
+  swatch-yellow: "#ffd400"
+  swatch-green: "#14c370"
+  swatch-cyan: "#13b9a4"

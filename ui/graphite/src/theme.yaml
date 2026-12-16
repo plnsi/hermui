@@ -1,0 +1,128 @@
+# Graphite: HermUI's look based on ChatGPT's web app, where these values were measured (December 2026):
+# a pure black or near-white window, one colour for nav and chat, a pill composer, and your message tinted
+# with the accent. Each token overrides ui/base/src/theme.yaml, where every one is described; a token left
+# out keeps the base (Open WebUI) value. Quote anything starting with #.
+
+plugin:
+  label: HermUI Graphite
+  version: "1.0.0"                # bump for each release
+  description: Minimal Hermes theme inspired by ChatGPT.
+  badge: ["#10a37f", "#0d0d0d"]  # the look's icon: ChatGPT's green beside its black, split down the middle
+  badge-angle: 90
+
+type:
+  chat-text: 1rem                 # 16/26
+  chat-line: 1.625rem
+
+layout:
+  rail: var(--hui-canvas)         # nav, chats and chat share one colour
+  sidebar: var(--hui-canvas)
+  canvas: ["#fcfcfc", "#000000"]
+  column: 48rem                   # ChatGPT's 768px column
+  prose: 100%
+  bar-height: 3.25rem             # 52px header
+
+ink:
+  ink: ["#0d0d0d", "#ededed"]
+  ink-strong: ["#000000", "#ffffff"]
+  ink-soft: ["#3d3d3d", "#bebebe"]          # ink at 80%, as nav rows are
+  on-ink: ["#ffffff", "#0d0d0d"]
+  muted: ["#606060", "#9a9a9a"]             # ink at 65%
+  pill-ink: ["#606060", "#9a9a9a"]
+  ink-faint: ["#a3a3a3", "#5f5f5f"]
+  link: ["#2c67c5", "#7ab0f5"]
+  online: ["#00a240", "#40c977"]
+  online-ink: ["#008635", "#40c977"]
+  sidebar-ink: ["#3d3d3d", "#bebebe"]
+  nav-count: ["#8f8f8f", "#6b6b6b"]
+  meta-active: ["#3d3d3d", "#bebebe"]
+  welcome-ink: ["#3d3d3d", "#bebebe"]
+
+surfaces:
+  raised: ["#f3f3f3", "#1b1b1b"]
+  field: ["#f3f3f3", "#1b1b1b"]
+  hairline: ["#ececec", "#131313"]          # the seams between panels, as quiet as ChatGPT's
+  divider: ["#ececec", "#131313"]
+  row-selected: ["#efefef", "#1a1a1a"]      # black 5%, white 10%
+  drawer-card: ["#f3f3f3", "#1b1b1b"]
+  elevated: ["#ffffff", "#1b1b1b"]
+  elevated-card: ["#f3f3f3", "#303030"]
+  elevated-field: ["#f3f3f3", "#303030"]
+  tile-hover: ["#f3f3f3", "#1b1b1b"]
+
+shape:
+  radius-control: 8px
+  radius-row: 8px
+  radius-card: 16px
+  control-size: 2rem
+  icon-size: 1.125rem
+  icon-size-small: 0.875rem
+
+states:
+  veil: ["0 0 0", "255 255 255"]
+  hover: [rgb(var(--hui-veil) / 0.05), rgb(var(--hui-veil) / 0.1)]
+  hover-soft: [rgb(var(--hui-veil) / 0.035), rgb(var(--hui-veil) / 0.06)]
+  pressed: [rgb(var(--hui-veil) / 0.08), rgb(var(--hui-veil) / 0.15)]
+
+controls:
+  control: ["#ececec", "#262626"]
+  control-hover: ["#e3e3e3", "#303030"]
+  control-pressed: ["#d9d9d9", "#3a3a3a"]
+  picked: ["#ffffff", "#303030"]
+  track: ["#ececec", "#1b1b1b"]
+  track-picked: ["#ffffff", "#303030"]
+  segment-picked: ["#ffffff", "#3a3a3a"]
+  chip-hover: ["#e3e3e3", "#303030"]
+  tab: ["#ececec", "#1b1b1b"]
+  switch-off: ["#d9d9d9", "#3a3a3a"]
+  float: ["#ffffff", "#1b1b1b"]
+  float-rim: ["#e3e3e3", "#303030"]
+  float-hover: ["#f3f3f3", "#262626"]
+
+message:
+  # Tinted with the accent picked in Settings, as ChatGPT tints it with its own
+  bubble: [color-mix(in srgb, var(--portal-raw-accent) 11%, #ffffff), color-mix(in srgb, var(--portal-raw-accent) 55%, #000000)]
+  bubble-ink: [color-mix(in srgb, var(--portal-raw-accent) 35%, #000000), color-mix(in srgb, var(--portal-raw-accent) 4%, #ffffff)]
+  radius-bubble: 22px
+  bubble-pad-x: 1rem
+  bubble-pad-y: 0.625rem
+
+composer:
+  composer: ["#ffffff", "#1b1b1b"]
+  composer-rim: ["#ededed", "#262626"]
+  composer-pad: 8px
+  composer-shadow: 0 2px 8px light-dark(rgb(0 0 0 / 0.05), transparent)  # a soft lift in light only
+  radius-composer: 26px           # a pill at one line
+  send: var(--portal-raw-accent)
+  send-ink: var(--portal-raw-accent-on)
+  radius-send: 999px
+
+menus:
+  floating: ["#ffffff", "#1b1b1b"]
+  floating-hover: ["#f2f2f2", "#303030"]
+  menu-rim: ["#e3e3e3", "#303030"]
+  radius-menu: 16px
+  shadow-menu: 0 8px 16px -4px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5))
+  tooltip: "#0d0d0d"
+  tooltip-rim: "#1b1b1b"
+  tooltip-ink: "#ffffff"
+
+terminal:
+  accent: ["#2c67c5", "#6ea8fe"]
+  ok: ["#00a240", "#40c977"]
+  warn: ["#e25507", "#fb6a22"]
+  error: ["#e02e2a", "#ff6764"]
+  critical: ["#c0201c", "#fa413e"]
+  menu: ["#f3f3f3", "#1b1b1b"]
+  menu-current: ["#e6e6e6", "#303030"]
+  selection: ["#e3e3e3", "#303030"]
+
+swatches:                                   # ChatGPT's accent swatches, measured; red and cyan, which it lacks, at the same depth
+  swatch-blue: "#2c67c5"
+  swatch-violet: "#7849d1"
+  swatch-pink: "#f077af"
+  swatch-red: "#d4433c"
+  swatch-orange: "#d25e28"
+  swatch-yellow: "#d9a337"
+  swatch-green: "#48a04c"
+  swatch-cyan: "#309aa6"

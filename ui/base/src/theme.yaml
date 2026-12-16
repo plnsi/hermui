@@ -1,0 +1,168 @@
+# HermUI base theme: every token the UIs share, with Open WebUI's look as the default
+# (v0.14.0: neutral greys, the system font, round bubbles and composer, 12px rows).
+#
+# This file is the token reference. A UI's own src/theme.yaml sets the same keys; any key it leaves
+# out keeps the value here. The build turns each key into a CSS variable, --hui-<key>, that
+# base/src/styles.css reads.
+#
+# The `plugin:` section is each UI's own (a UI never inherits the base's); the rest are tokens.
+# Values are plain CSS. ["light", "dark"] gives one value per mode; a single value is used in both.
+# A value can point at another token: var(--hui-canvas). Quote anything starting with #.
+# Section names only group the keys; every key is unique across the file.
+
+# ── The plugin: its name in Hermes, version, one-line description and icon ──
+plugin:
+  label: HermUI Base
+  version: "1.0.0"                # bump for each release
+  description: Clean, neutral Hermes theme inspired by Open WebUI.
+  badge: ["#f4f4f4", "#6b6b6b"]   # the look's icon on the website and README: a circle in these two colours
+  badge-angle: 0                  # degrees the split between them turns; 0 is straight across, first colour on top
+
+# ── Text ──
+type:
+  sans: -apple-system, BlinkMacSystemFont, Inter, ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif  # every UI face
+  font-title: var(--hui-sans)     # big page titles (Settings pages, Connections)
+  text: 0.875rem                  # UI labels, rows, buttons
+  text-small: 0.8125rem           # section labels, meta, captions
+  text-tiny: 0.75rem              # counts, hints, tooltips
+  chat-text: 0.9375rem            # replies and your messages
+  chat-line: 1.5rem               # their line height
+  paragraph-gap: 1rem             # space between paragraphs in a reply
+
+# ── Window: left nav (rail), chats panel (sidebar), chat and pages (canvas) ──
+layout:
+  rail: ["#f8f8f8", "#090909"]
+  sidebar: ["#f8f8f8", "#090909"]
+  canvas: ["#ffffff", "#121212"]
+  column: 58rem                   # width of the chat column at the default reading width
+  prose: 100%                     # max width of reply paragraphs inside that column
+  bar-height: 3rem                # chat header and side panel toolbars
+  header-rule: transparent        # line under the chat header
+
+# ── Ink ──
+ink:
+  ink: ["#121212", "#ebebeb"]               # body text and icons; ink-rgb is made from it
+  ink-strong: ["#000000", "#ffffff"]        # the selected nav row
+  ink-soft: ["#333333", "#cecece"]          # nav rows at rest
+  on-ink: ["#ffffff", "#121212"]            # text on an ink-filled button
+  muted: ["#666666", "#9b9b9b"]             # secondary text: labels, times, subtitles
+  pill-ink: ["#666666", "#9b9b9b"]          # text in chips and badges
+  ink-faint: ["#b4b4b4", "#666666"]         # keyboard hints in menus and fields
+  link: ["#2563eb", "#60a5fa"]
+  online: ["#22c55e", "#22c55e"]            # status dots
+  online-ink: ["#15803d", "#4ade80"]        # "Online" text on its badge
+  accent-ink: [var(--portal-raw-accent-ink-light), var(--portal-raw-accent-ink-dark)]  # the accent picked in Settings, for thin marks
+  sidebar-ink: ["#4d4d4d", "#cecece"]       # chat titles in the chats panel
+  nav-count: ["#9b9b9b", "#666666"]         # counts in the left nav
+  meta-active: ["#333333", "#cecece"]       # subtitle of the open agent or chat
+  welcome-ink: ["#4d4d4d", "#cecece"]       # the welcome screen's place lines
+
+# ── Surfaces ──
+surfaces:
+  raised: ["#f8f8f8", "#262626"]            # cards, code blocks, tool rows
+  field: ["#f8f8f8", "#262626"]             # text fields
+  hairline: ["#ebebeb", "#262626"]          # borders and the seams between panels
+  divider: ["#ebebeb", "#262626"]           # rules between rows
+  row-selected: ["#efefef", "#161616"]      # the selected row in the chats panel
+  drawer-card: ["#f8f8f8", "#262626"]       # cards in side drawers
+  elevated: ["#ffffff", "#121212"]          # dialogs and sheets
+  elevated-card: ["#f8f8f8", "#262626"]     # cards on a dialog
+  elevated-field: ["#f8f8f8", "#262626"]    # fields on a dialog
+  tile-hover: ["#f8f8f8", "#262626"]        # hover on selectable tiles (routines)
+  rim: transparent                          # edge around cards and round buttons, for a UI that draws one
+  rim-width: 1px                            # its width; 0.5px is one device pixel on a Retina screen
+
+# ── Shape and size ──
+shape:
+  radius-control: 8px             # buttons, fields, chips' squares
+  radius-row: 12px                # rows in the left nav, chats panel and Settings nav
+  radius-card: 16px               # cards and code blocks
+  control-size: 1.875rem          # height of buttons, fields and toolbar icons
+  icon-size: 1rem
+  icon-size-small: 0.875rem       # icons beside small print
+
+# ── Hover and press ──
+states:
+  veil: ["0 0 0", "255 255 255"]            # rgb channels of the see-through fills below
+  hover: rgb(var(--hui-veil) / 0.05)
+  hover-soft: rgb(var(--hui-veil) / 0.035)
+  pressed: rgb(var(--hui-veil) / 0.08)
+
+# ── Controls ──
+controls:
+  control: ["#ebebeb", "#262626"]          # filled buttons, the selected nav row
+  control-hover: ["#e4e4e4", "#333333"]
+  control-pressed: ["#cecece", "#4d4d4d"]
+  picked: ["#ffffff", "#333333"]            # picked swatch or segment
+  track: ["#ebebeb", "#262626"]             # segmented control track
+  track-picked: ["#ffffff", "#333333"]      # the pick on that track
+  segment-picked: ["#ffffff", "#4d4d4d"]    # the pick in filter chip groups
+  chip-hover: ["#e4e4e4", "#4d4d4d"]
+  tab: ["#ebebeb", "#262626"]               # the open tab among several
+  tab-rim: transparent
+  switch-on: var(--hui-ink)
+  switch-off: ["#cecece", "#4d4d4d"]
+  switch-knob: "#ffffff"
+  switch-knob-on: var(--hui-on-ink)
+  float: ["#ffffff", "#262626"]             # the jump-to-bottom button
+  float-rim: ["#ebebeb", "#333333"]
+  float-hover: ["#f8f8f8", "#333333"]
+
+# ── The eight colours: Settings' accent swatches and the agents' avatar colours, both modes ──
+swatches:                                   # Tailwind's 500 shades, the palette the base's look is built on
+  swatch-blue: "#3b82f6"
+  swatch-violet: "#8b5cf6"
+  swatch-pink: "#ec4899"
+  swatch-red: "#ef4444"
+  swatch-orange: "#f97316"
+  swatch-yellow: "#eab308"
+  swatch-green: "#22c55e"
+  swatch-cyan: "#06b6d4"
+
+# ── Your message ──
+message:
+  bubble: ["#f8f8f8", "#262626"]
+  bubble-ink: var(--hui-ink)                # its text
+  radius-bubble: 24px
+  bubble-pad-x: 1rem
+  bubble-pad-y: 0.625rem
+
+# ── Composer ──
+composer:
+  composer: ["#ffffff", "#1d1d1d"]
+  composer-rim: ["#efefef", "#262626"]
+  composer-pad: 8px
+  composer-shadow: 0 6px 24px -4px rgb(0 0 0 / 0.1)
+  radius-composer: 24px
+  send: var(--hui-ink)                      # the Send button's fill
+  send-ink: var(--hui-on-ink)
+  radius-send: 999px
+  tray: var(--hui-raised)                   # the status tray tucked behind the composer's top edge (queue, background jobs)
+  tray-rim: transparent                     # its edge, for a UI that draws one
+  tray-inset: 0.75rem                       # how far in from each side of the composer it starts
+  radius-tray: 14px
+
+# ── Menus and tooltips ──
+menus:
+  floating: ["#ffffff", "#262626"]          # menus and popovers
+  floating-hover: ["#ebebeb", "#333333"]    # their active row
+  menu-rim: ["#ebebeb", "#333333"]
+  radius-menu: 16px
+  shadow-menu: 0 10px 30px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5))
+  tooltip: "#090909"
+  tooltip-rim: "#121212"
+  tooltip-ink: "#ffffff"
+
+# ── Terminal: the CLI and TUI skin. Its text, dim, border and status bar come from ink, muted,
+#    hairline and rail above; these are the rest. ──
+terminal:
+  accent: ["#2563eb", "#60a5fa"]
+  ok: ["#15803d", "#22c55e"]
+  warn: ["#a16207", "#eab308"]
+  error: ["#b91c1c", "#ef4444"]
+  critical: ["#b91c1c", "#dc2626"]
+  menu: ["#f8f8f8", "#262626"]
+  menu-current: ["#ebebeb", "#333333"]
+  selection: ["#e4e4e4", "#333333"]
+  prompt-symbol: "❯"
+  tool-prefix: "┊"

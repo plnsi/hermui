@@ -1,0 +1,11 @@
+name: hermui-base
+label: HermUI Base
+version: "1.0.0"
+manifest_version: 2
+api_version: 1
+description: Clean, neutral Hermes theme inspired by Open WebUI.
+author: plnsi
+license: MIT
+homepage: https://github.com/plnsi/hermui/tree/main/ui/base
+tags: [desktop, theme, appearance]
+requires_hermes: "==1.0.4"

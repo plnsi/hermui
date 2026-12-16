@@ -1,0 +1,11 @@
+name: hermui-flint
+label: HermUI Flint
+version: "1.0.0"
+manifest_version: 2
+api_version: 1
+description: Dark, rounded Hermes theme inspired by Grok.
+author: plnsi
+license: MIT
+homepage: https://github.com/plnsi/hermui/tree/main/ui/flint
+tags: [desktop, theme, appearance]
+requires_hermes: "==1.0.4"

@@ -1,0 +1,329 @@
+/* HermUI Flint's own rules, after ui/base/src/styles.css. Add one only when a token in theme.yaml can't
+   express the change. Scope it to [data-hermes-theme^='hermui'] like the base; the build rewrites that to
+   hermui-flint. Three things make the look: round filled buttons, a hairline rim (rim, rim-width) around
+   everything that is a surface, and Settings grouped into cards rather than ruled rows. */
+
+/* One solid nav: Window Glass (on by default on macOS) leaves the left nav see-through, which the system
+   tints grey. Paint <body>, its only painter under glass, with the rail. */
+:root:root[data-shell='portal'][data-hermes-theme^='hermui'][data-hermes-glass] body {
+  background: var(--hui-rail);
+}
+
+:root:root[data-shell='portal'][data-hermes-theme^='hermui'] {
+  /* White is unreadable on the swatch-yellow: its fills take dark ink instead. */
+  &[data-portal-accent='yellow'] { --portal-raw-accent-on: #141414; }
+
+  /* ── Round buttons: every toolbar glyph sits on a filled circle with a rim, and buttons with a
+     label (the agent chip, Share-like actions) are pills of the same height. ── */
+  :is(
+    [data-tree-group] > [data-panel-header] :is(.portal-chrome-button, .portal-panel-add-tool, .portal-panel-more-tool),
+    .portal-chrome-button:not([role='tab'] *, .portal-session-tab *),
+    .portal-simple-panel-toggle,
+    :is([data-slot='review-pane'], [data-slot='files-pane']) [data-slot='pane-section-header'] button:not([role='tab'], .absolute, .w-4),
+    [data-slot='preview-browser-bar'] button:not([role='tab'], .absolute, .w-4),
+    .group\/rail button:not([role='tab'], .absolute, .w-4)
+  ) {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border: var(--hui-rim-width) solid var(--hui-rim);
+    margin-inline: 0.125rem; /* on the bar's 4px gap: 8px apart, as in the chats panel */
+    border-radius: 999px;
+    background-color: var(--hui-control) !important;
+    &:hover { background-color: var(--hui-control-hover) !important; }
+    &:is([aria-pressed='true'], [data-active='true'], [data-state='open']) { background-color: var(--hui-control-pressed) !important; }
+  }
+  /* The chat's header floats over the transcript, fading from the canvas to clear, and its title is
+     a pill in the middle like the buttons around it. */
+  [data-tree-group]:has(> * [data-composer-owner]) > [data-panel-header] {
+    z-index: 3;
+    margin-bottom: calc(-1 * var(--hui-bar-height));
+    background: linear-gradient(var(--hui-canvas) 40%, transparent);
+    /* A lone tab centers on the whole bar: the strip stops being its reference box, so the pill
+       positions against the header, which spans the chat. */
+    [data-zone-tabstrip]:has([role='tab']:only-child) { position: static; }
+    [data-zone-tabstrip] [role='tab']:only-child {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      translate: -50% -50%;
+      max-inline-size: min(24rem, 40%);
+      /* Its x is a circle of its own just past the pill, so the title keeps even sides. */
+      > .pane-tab-content { padding-inline-end: 0; }
+      [data-slot='pane-tab-close'] {
+        inset-inline: 100% auto;
+        inline-size: auto;
+        padding-inline-start: 0.5rem; /* part of the tab, so the pointer keeps it open on the way over */
+        align-items: center;
+        > button {
+          inline-size: 2.25rem;
+          block-size: 2.25rem;
+          border: var(--hui-rim-width) solid var(--hui-rim);
+          border-radius: 999px;
+          background: var(--hui-control);
+          color: var(--hui-ink);
+          &:hover { background: var(--hui-control-hover); }
+        }
+      }
+    }
+  }
+  /* Every header's tabs are pills, in the chat and the side panel alike: a lone tab (Overview, a
+     chat's title) is a filled, rimmed one, and among several only the open one is filled, the rest
+     bare labels that fill on hover. */
+  [data-tree-group] > [data-panel-header] [data-zone-tabstrip] [role='tab'] {
+    block-size: 2.25rem;
+    padding-inline: 0.5rem;
+    border: var(--hui-rim-width) solid transparent;
+    border-radius: 999px;
+    &:hover { background: var(--hui-hover); }
+    &:is(:only-child, [data-active='true']) {
+      border-color: var(--hui-rim);
+      &, &:hover { background: var(--hui-control); box-shadow: none; }
+    }
+  }
+  /* The side panel's lone pill stands as far in from the panel's edge as its round buttons do. */
+  [data-zone-pane='portal-overview'] > [data-panel-header] [data-zone-tabstrip] [role='tab']:only-child { margin-inline-start: 0; }
+
+  /* No rule under the headers, in the chat or the side panel: the bar runs straight into what it heads. */
+  [data-tree-group] > [data-panel-header]::after { display: none; }
+  [data-tree-group] > [data-panel-header] .portal-panel-add-tool + .portal-panel-more-tool { margin-inline-start: 0.125rem; }
+  &:has(.portal-simple-panel-toggle-wrap) .chat-agent-chip {
+    block-size: 2.25rem;
+    padding-inline: 0.375rem 0.875rem;
+    border: var(--hui-rim-width) solid var(--hui-rim);
+    border-radius: 999px;
+    background-color: var(--hui-control);
+    &:hover { background-color: var(--hui-control-hover); }
+  }
+
+  /* The chats panel's header buttons are the same circles, on the panel's own edge. */
+  .portal-sidebar-head :is(button, [role='button']) {
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+    min-width: 2.25rem;
+    margin-block: -0.3125rem;
+    border: var(--hui-rim-width) solid var(--hui-rim);
+    border-radius: 999px;
+    background: var(--hui-control);
+    &:hover { background: var(--hui-control-hover); }
+    &[data-state='open'] { background: var(--hui-control-pressed); }
+  }
+  .portal-sidebar-head [data-slot='portal-sidebar-head-actions'] { gap: 0.5rem !important; }
+
+  /* The chats panel has no title: its header is only circles, New chat (a +) last among them, as
+     Grok's search and + are. New chat leaves its row for the header's end; with more than one agent
+     its picker comes too, as a circle holding the agent it will start with. */
+  .portal-sidebar-content { position: relative; }
+  .portal-sidebar-wordmark { visibility: hidden; }
+  .portal-sidebar .portal-new-session {
+    position: absolute;
+    z-index: 2;
+    top: 0.75rem;
+    inset-inline-end: var(--portal-sidebar-head-end);
+    min-height: 0;
+    margin: 0;
+    gap: 0.5rem;
+    flex-direction: row-reverse;
+    overflow: visible;
+    container-type: normal; /* Hermes' inline-size containment gives an absolute box no width */
+    -webkit-app-region: no-drag; /* it sits on the header, a window-drag area that would eat its clicks */
+    background: none;
+    > :is(button, .portal-new-session-picker) {
+      width: 2.25rem;
+      height: 2.25rem;
+      min-width: 0;
+      padding: 0;
+      justify-content: center;
+      border: var(--hui-rim-width) solid var(--hui-rim);
+      border-radius: 999px;
+      background: var(--hui-control);
+      color: var(--hui-ink);
+      &:hover { background: var(--hui-control-hover); }
+    }
+    .portal-new-session-label, .portal-section-chevron { display: none; }
+  }
+  /* Hidden with its label, New chat's name shows as a tooltip on hover instead: Hermes' own
+     (translated) aria-label, in the tooltip's look. */
+  .portal-sidebar .portal-new-session > .portal-new-session-main {
+    position: relative;
+    overflow: visible;
+    &::after {
+      content: attr(aria-label);
+      position: absolute;
+      z-index: 50;
+      inset-block-start: calc(100% + 0.375rem);
+      inset-inline-end: 0;
+      padding: 0.25rem 0.5rem;
+      border: var(--hui-rim-width) solid var(--hui-tooltip-rim);
+      border-radius: var(--hui-radius-control);
+      background: var(--hui-tooltip);
+      color: var(--hui-tooltip-ink);
+      font-size: var(--hui-text-tiny);
+      line-height: 1rem;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 120ms ease 0s;
+    }
+    &:hover::after { opacity: 1; transition-delay: 500ms; }
+  }
+
+  /* No Agents heading: the list starts under the header. While there are no group chats, Hermes
+     puts New group chat on that heading; it moves up beside New chat as one more circle. */
+  [data-slot='agent-section'] > .portal-section-header {
+    min-height: 0;
+    padding: 0;
+    > .portal-section-title { display: none; }
+    > .portal-section-action {
+      position: absolute;
+      z-index: 2;
+      top: 1rem; /* its reference box starts a little higher than New chat's */
+      inset-inline-end: calc(var(--portal-sidebar-head-end) + 2.75rem);
+      width: 2.25rem;
+      height: 2.25rem;
+      border: var(--hui-rim-width) solid var(--hui-rim);
+      border-radius: 999px;
+      background: var(--hui-control);
+      color: var(--hui-ink);
+      -webkit-app-region: no-drag;
+      &:hover { background: var(--hui-control-hover); }
+    }
+  }
+
+  /* Room at the header's end for the circles moved into it: New chat, its agent picker, New group chat. */
+  .portal-sidebar-content {
+    --flint-head-room: 0rem;
+    &:has(> .portal-new-session:not([hidden])) { --flint-head-room: 2.75rem; }
+    &:has(> .portal-new-session:not([hidden]) .portal-new-session-picker) { --flint-head-room: 5.5rem; }
+    &:has([data-slot='agent-section'] > .portal-section-header > .portal-section-action) {
+      --flint-head-room: 5.5rem;
+      /* The picker, when there is one, goes past New group chat. */
+      .portal-new-session-picker { margin-inline-end: 2.75rem; }
+    }
+    &:has([data-slot='agent-section'] > .portal-section-header > .portal-section-action):has(> .portal-new-session:not([hidden]) .portal-new-session-picker) { --flint-head-room: 8.25rem; }
+  }
+  .portal-sidebar-head [data-slot='portal-sidebar-head-actions'] { margin-inline-end: var(--flint-head-room); }
+
+  /* Composer: + and the mic are small grey circles inside the pill, Send the accent one, the model
+     picker a pill. */
+  [data-portal-composer] {
+    :is(.portal-composer-attach, .portal-composer-mic) {
+      border: var(--hui-rim-width) solid var(--hui-rim);
+      border-radius: 999px !important;
+      background: var(--hui-hover-soft);
+      color: var(--hui-muted);
+      &:hover { background: var(--hui-hover); color: var(--hui-ink); }
+    }
+    .portal-composer-tools :is([data-testid='model-pill'], [data-testid='reasoning-pill']) { border-radius: 999px !important; }
+  }
+
+  /* Agent rows in the chats panel are roomier, about 58px, as Grok's bot rows are; the header drops
+     to put its circles level with the window's traffic lights. */
+  --portal-sidebar-agent-pad-block: 0.5rem;
+  --portal-sidebar-head-top: 1.0625rem;
+
+  /* Every card holds its rows the same distance in on all four sides, and a row's hover fill
+     rounds by the card's radius less that distance, so the two corners run parallel. */
+  --flint-card-gap: 0.375rem;
+  --flint-row-radius: calc(var(--hui-radius-card) - var(--flint-card-gap));
+
+  /* The details panel's sections sit on rimmed cards again (the base flattens them), held 16px
+     inside the panel's edges with their text 14px in, under their heading by a clear gap. */
+  .portal-overview { --overview-inset: 0.875rem; }
+  .portal-overview-section { gap: 0.625rem; }
+  .portal-overview-item-filters { margin-block-end: 0; }
+  /* Its cards round by less than a reply's, so a one-line card (an empty list) reads as a card,
+     not a pill. */
+  .portal-overview {
+    --flint-panel-card-radius: 12px;
+    --flint-row-radius: calc(var(--flint-panel-card-radius) - var(--flint-card-gap));
+  }
+  .portal-overview-empty { padding-block: 0.25rem; }
+  :is(.portal-overview-card, .portal-overview-screen) {
+    margin-inline: 0;
+    border-radius: var(--flint-panel-card-radius);
+    padding: var(--flint-card-gap) var(--overview-inset);
+    border: var(--hui-rim-width) solid var(--hui-rim);
+    background: var(--hui-raised);
+    /* Rows stop short of the card's sides by the gap, their text still on the panel's text edge. */
+    .portal-overview-row {
+      --flint-row-bleed: calc(var(--overview-inset) - var(--flint-card-gap));
+      width: calc(100% + 2 * var(--flint-row-bleed));
+      margin-inline: calc(-1 * var(--flint-row-bleed));
+      padding-inline: var(--flint-row-bleed);
+      border-radius: var(--flint-row-radius);
+    }
+  }
+
+  /* ── The rim: the composer, menus, cards and the jump-to-bottom button share one hairline. ── */
+  [data-portal-composer] [data-slot='composer-surface'] { border-width: var(--hui-rim-width); }
+  :is([data-slot='dropdown-menu-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='popover-content']) {
+    border-width: var(--hui-rim-width);
+  }
+  --hui-menu-rule: var(--hui-rim);
+
+  /* Buttons with a label are pills, as Share and Next are: filled, rimmed, never square. */
+  :is(button, a)[data-size][data-variant]:is([data-variant='secondary'], [data-variant='outline'], [data-variant='default']):not([data-size^='icon'], [aria-haspopup], [data-slot='select-trigger']) {
+    border-radius: 999px !important;
+  }
+  :is(button, a)[data-size][data-variant]:is([data-variant='secondary'], [data-variant='outline']):not([data-size^='icon'], [aria-haspopup], [data-slot='select-trigger']) {
+    border: var(--hui-rim-width) solid var(--hui-rim);
+  }
+
+  /* ── Replies sit on cards, as wide as their text up to the column. Only the reply text: thinking,
+     tool rows and the work summary stay on the canvas. ── */
+  [data-slot='aui_assistant-message-content'] .aui-md:not(
+    [data-slot='aui_reasoning-text'], .aui-md .aui-md, [data-tool-group] *, [data-tool-row] *
+  ) {
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.625rem 0.875rem 0.6875rem 0.625rem;
+    border: var(--hui-rim-width) solid var(--hui-rim);
+    background: var(--hui-raised);
+    border-radius: var(--hui-radius-card);
+    & + .aui-md { margin-top: 0.375rem; }
+
+    /* On the card, code and tables step back down to the canvas. */
+    :is([data-slot='code-card'], .aui-md-table) { background: var(--hui-canvas); border-radius: calc(var(--hui-radius-card) - 8px); }
+    :not(pre) > code { background: var(--hui-canvas); }
+  }
+
+  /* ── Settings and pages: rows grouped into rimmed cards with no rules between them, the way
+     the base's flat lists are not. A card inside a card still yields to its outer one. ── */
+  [data-page-surface] :is(.portal-card:not([data-bleed='false']), .global-settings-card, .global-settings-disclosure, .agent-settings-card, .agent-settings-instructions):not(:is(.portal-card, .global-settings-disclosure-body) *),
+  [data-page-surface] [data-slot='overlay-main'] :is(.global-settings-disclosure, .discovery-theme-controls):not(:is(.portal-card, .global-settings-disclosure-body) *) {
+    padding-block: var(--flint-card-gap);
+    border: var(--hui-rim-width) solid var(--hui-rim);
+    background: var(--hui-raised);
+    --portal-stroke-divider: var(--hui-rim);
+    --portal-settings-divider: var(--hui-rim);
+  }
+  /* Rows keep a rule between them, a hairline inset to the text as the cards' padding sets it. */
+  :is(.global-settings-card [data-slot='settings-row'] + [data-slot='settings-row'], .global-settings-card > div + div, .global-settings-disclosure-body [data-slot='settings-row'] + [data-slot='settings-row']) {
+    border-top-width: var(--hui-rim-width);
+  }
+  /* Dropdowns on a card take the card's own fill, drawn only by their rim. */
+  [data-page-surface] :is([data-slot='select-trigger'], button[aria-haspopup][data-variant]:not([data-size^='icon'])) {
+    border: var(--hui-rim-width) solid var(--hui-rim);
+    background-color: transparent;
+    &:hover { background-color: var(--hui-hover); }
+  }
+  /* A row's hover stops the card's gap short of its sides, as the card's padding stops it short of
+     the top and bottom. */
+  [data-page-surface] .portal-row-bleed-hover::before {
+    inset: 0 calc(var(--flint-card-gap) - var(--portal-settings-inset));
+    border-radius: var(--flint-row-radius);
+  }
+  /* A section's heading stands clear of its card (the base, with no card, tucks the rows under it). */
+  [data-page-surface] .portal-section.portal-section:has(> :is(.portal-card, .global-settings-card, .global-settings-disclosure, .agent-settings-card)) { gap: 0.75rem; }
+
+  /* Picked tabs and segments are pills. */
+  :is(
+    [data-slot='segmented-control'],
+    .portal-page-tabs[data-variant='segmented'] .portal-page-tabs-list,
+    .portal-overview-item-filters,
+    .discovery-theme-modes
+  ) {
+    border-radius: 999px;
+    > :is(button, label) { border-radius: 999px; }
+  }
+}
